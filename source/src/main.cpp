@@ -11,7 +11,7 @@
 const Color black = {0, 0, 0, 255};
 const Color white = {255, 255, 255, 255};
 
-void render_frame (const int max_samples, const camera3D& camera, const std::vector <Object*>& scene, const int max_bounces, std::mt19937 &gen, std::uniform_real_distribution <float>& dist, std::vector <vec3>& accum_buffer)
+void render_frame (const int max_samples, const camera3D& camera, const int pixel_count, const std::vector <Object*>& scene, const int max_bounces, std::mt19937 &gen, std::uniform_real_distribution <float>& dist, std::vector <vec3>& accum_buffer)
 {
     vec2 camera_size = camera.get_size ();
     
@@ -28,8 +28,15 @@ void render_frame (const int max_samples, const camera3D& camera, const std::vec
 
             pixel_color.div_rw (max_samples);
             accum_buffer [static_cast <std::vector <vec3>::size_type> ((y * camera_size.x) + x)] = pixel_color;
+            if (((y % 100) == 0) && (x == 0))
+            {
+                float percent = static_cast <float> ((y * camera_size.x) + x) / static_cast <float> (pixel_count) * 100.0f;
+                std::cout << "Completed: " << percent << " %" << std::endl;
+            }
         }
     }
+
+    std::cout << "Completed: 100 %" << std::endl;
 }
 
 int main ()
@@ -44,7 +51,7 @@ int main ()
     std::uniform_real_distribution <float> dist (-1.0f, 1.0f);
 
     int max_bounces = 4;
-    int max_samples = 1;
+    int max_samples = 128;
 
     std::vector <Color> pixels (static_cast <std::vector <Color>::size_type> (pixel_count), black);
     Image img = GenImageColor (camera_size.x, camera_size.y, black);
@@ -53,7 +60,8 @@ int main ()
     UnloadImage (img);
     std::vector <vec3> accum_buffer (static_cast <std::vector <vec3>::size_type> (pixel_count), vec3 {});
 
-    render_frame (max_samples, camera, scene, max_bounces, gen, dist, accum_buffer);
+    std::cout << "Starting render: " << max_samples << " samples, " << max_bounces << " ray bounces, " << camera_size.x << " x " << camera_size.y << " px." << std::endl;
+    render_frame (max_samples, camera, pixel_count, scene, max_bounces, gen, dist, accum_buffer);
 
     for (int y = 0; y < camera_size.y; y++)
     {
