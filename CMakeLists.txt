@@ -24,8 +24,11 @@ target_link_libraries (${PROJECT_NAME} PRIVATE
 )
 
 target_compile_options (${PROJECT_NAME} PRIVATE 
-    /O2
-    /Ob2
-    -flto
     /W4
+
+    $<$<CONFIG:Release>:
+        /O2
+        /Ob2
+        -flto
+    >
 )

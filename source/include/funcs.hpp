@@ -1,7 +1,7 @@
 #pragma once
-#include "ray/ray.hpp"
-#include "camera/camera3D.hpp"
-#include "geometry/Sphere.hpp"
+#include "ray.hpp"
+#include "camera3D.hpp"
+#include "geometry/Object.hpp"
 #include <vector>
 
 
@@ -11,8 +11,8 @@ ray cast_ray (const camera3D& camera, const float x, const float y);
 
 vec3 trace_ray (const std::vector <Object*>& scene, const vec3& env_color, ray& current_ray, const int max_bounces, std::mt19937& gen, std::uniform_real_distribution <float>& dist);
 
-void main_path_tracing (const camera3D& camera, const float x, const float y, const std::vector <Object*>& scene, const int max_bounces,
-    std::mt19937& gen, std::uniform_real_distribution <float>& dist, std::vector <vec3>& accum_buffer);
+vec3 path_trace_pixel (const camera3D &camera, const float x, const float y, const std::vector <Object*> &scene, const int max_bounces,
+                       std::mt19937 &gen, std::uniform_real_distribution <float> &dist);
 
 void init (const camera3D& camera);
 

@@ -1,5 +1,5 @@
 #pragma once
-#include "../ray/ray.hpp"
+#include "../ray.hpp"
 
 
 struct Diffuse : BSDF

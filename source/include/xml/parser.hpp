@@ -1,6 +1,6 @@
 #pragma once
-#include "../geometry/Object.hpp"
-#include "../camera/camera3D.hpp"
+#include "geometry/Object.hpp"
+#include "camera3D.hpp"
 #include <vector>
 
 

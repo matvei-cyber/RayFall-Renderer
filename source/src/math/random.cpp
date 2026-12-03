@@ -1,4 +1,4 @@
-#include "math/random/random.hpp"
+#include "math/random.hpp"
 #include "math/consts.hpp"
 
 

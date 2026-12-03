@@ -1,4 +1,4 @@
-#include "ray/ray.hpp"
+#include "ray.hpp"
 
 
 ray::ray () : origin (vec3 {}), direction (vec3 {1.0f, 0.0f, 0.0f}) {}

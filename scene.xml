@@ -1,0 +1,31 @@
+<?xml version = "1.0" encoding = "utf-8"?>
+
+<scene>
+	<camera>
+		<origin x = "1" y = "-1" z = "1"/>
+		<look_at x = "0" y = "0" z = "0"/>
+		<size x = "1920" y = "1080"/>
+		<FOV>90</FOV>
+	</camera>
+
+	<geometry>
+		<object type = "plane">
+			<min_x>-0.5</min_x>
+			<max_x>0.5</max_x>
+			<min_y>-0.5</min_y>
+			<max_y>0.5</max_y>
+			<BSDF type = "diffuse">
+				<color r = "0.85" g = "0.85" b = "0.85"/>
+			</BSDF>
+		</object>
+
+		<object type = "sphere">
+			<origin x = "1" y = "1" z = "1"/>
+			<radius>0.25</radius>
+			<emitter>
+				<color r = "1" g = "1" b = "1"/>
+				<power>10</power>
+			</emitter>
+		</object>
+	</geometry>
+</scene>

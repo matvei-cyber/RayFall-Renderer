@@ -1,4 +1,4 @@
-#include "camera/camera3D.hpp"
+#include "camera3D.hpp"
 #include "math/angle.hpp"
 #include <cmath>
 
@@ -98,7 +98,7 @@ void camera3D::set_size (const int new_width, const int new_height)
 {
     if ((new_width > 0) && (new_height > 0))
     {
-        aspect_ratio = static_cast <float> (width) / static_cast <float> (height);
+        aspect_ratio = static_cast <float> (new_width) / static_cast <float> (new_height);
         plane_size.x = 2 * std::tanf (horizontal_FOV / 2.0f);
         plane_size.y = plane_size.x / aspect_ratio;
         plane_left_up_corner_pos = plane_position.add (-right.mul (plane_size.x / 2.0f)).add (up.mul (plane_size.y / 2.0f));

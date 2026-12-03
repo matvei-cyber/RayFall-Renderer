@@ -1,6 +1,6 @@
 #pragma once
-#include "../math/vec/vec.hpp"
-#include "../light/emitter.hpp"
+#include "math/vec.hpp"
+#include "emitter.hpp"
 #include <random>
 
 

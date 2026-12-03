@@ -1,5 +1,5 @@
 #pragma once
-#include "math/vec/vec.hpp"
+#include "vec.hpp"
 #include <random>
 
 

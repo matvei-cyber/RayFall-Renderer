@@ -1,5 +1,5 @@
 #pragma once
-#include "../../vec/vec.hpp"
+#include "../../vec.hpp"
 
 
 vec3 linear_RGB_to_sRGB (const vec3& color);

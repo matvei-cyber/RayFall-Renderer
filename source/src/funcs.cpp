@@ -1,8 +1,8 @@
 #include "funcs.hpp"
-#include "raylib/raylib.h"
+#include "raylib.h"
 #include "geometry/Sphere.hpp"
 #include "math/consts.hpp"
-#include "math/random/random.hpp"
+#include "math/random.hpp"
 
 
 vec3 calculate_pixel_cords (const camera3D& camera, const float pixel_x, const float pixel_y)
@@ -36,14 +36,12 @@ ray cast_ray (const camera3D& camera, const float x, const float y)
 vec3 trace_ray (const std::vector <Object*>& scene, const vec3& env_color, ray& current_ray, const int max_bounces, std::mt19937& gen, std::uniform_real_distribution <float>& dist)
 {
     bool is_hit;
-    int bounces = current_ray.get_bounces ();
     vec3 contrib;
 
-    while (bounces < max_bounces)
+    while (current_ray.get_bounces () < max_bounces)
     {
         is_hit = false;
         contrib = current_ray.get_pixel_color_contribution ();
-        bounces = current_ray.get_bounces ();
 
         for (const auto& obj : scene)
         {
@@ -70,13 +68,12 @@ vec3 trace_ray (const std::vector <Object*>& scene, const vec3& env_color, ray& 
     return vec3 {};
 }
 
-void main_path_tracing (const camera3D& camera, const float x, const float y, const std::vector <Object*>& scene, const int max_bounces,
-                        std::mt19937& gen, std::uniform_real_distribution <float>& dist, std::vector <vec3>& accum_buffer)
+vec3 path_trace_pixel (const camera3D& camera, const float x, const float y, const std::vector <Object*>& scene, const int max_bounces,
+                        std::mt19937& gen, std::uniform_real_distribution <float>& dist)
 {
-    vec2 camera_size = camera.get_size ();
     ray r = cast_ray (camera, static_cast <float> (x), static_cast <float> (y));
     vec3 color = trace_ray (scene, vec3 {}, r, max_bounces, gen, dist);
-    accum_buffer [static_cast <std::vector <vec3>::size_type> ((y * camera_size.x) + x)].add_rw (color);
+    return color;
 }
 
 void init (const camera3D& camera)

@@ -1,6 +1,6 @@
-#include "ray/ray.hpp"
+#include "ray.hpp"
 #include "material/Diffuse.hpp"
-#include "math/random/random.hpp"
+#include "math/random.hpp"
 
 
 Diffuse::Diffuse ()

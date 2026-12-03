@@ -1,5 +1,4 @@
 #pragma once
-#include "../ray/ray.hpp"
 #include "Object.hpp"
 
 

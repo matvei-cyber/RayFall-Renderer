@@ -1,4 +1,4 @@
-#include "light/emitter.hpp"
+#include "emitter.hpp"
 
 
 Emitter::Emitter () : color (1.0f, 1.0f, 1.0f), power (1.0f) {}

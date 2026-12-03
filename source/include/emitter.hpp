@@ -1,5 +1,5 @@
 #pragma once
-#include "../math/vec/vec.hpp"
+#include "math/vec.hpp"
 
 
 struct Emitter

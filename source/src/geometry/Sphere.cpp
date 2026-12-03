@@ -1,5 +1,4 @@
 #include "geometry/Sphere.hpp"
-#include "math/random/random.hpp"
 #include "material/Diffuse.hpp"
 #include <cmath>
 

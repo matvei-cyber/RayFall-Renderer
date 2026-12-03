@@ -3,7 +3,7 @@
 #include "geometry/Sphere.hpp"
 #include "geometry/Plane.hpp"
 #include "material/Diffuse.hpp"
-#include "math/vec/vec.hpp"
+#include "math/vec.hpp"
 #include <iostream>
 
 std::vector <Object*> parse_scene_from_xml ()

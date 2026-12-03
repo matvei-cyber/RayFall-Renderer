@@ -1,6 +1,6 @@
-#include "ray/ray.hpp"
+#include "ray.hpp"
 #include "material/Glossy.hpp"
-#include "math/random/random.hpp"
+#include "math/random.hpp"
 
 
 Glossy::Glossy (const vec3& color_value, const float roughness_value) : color (color_value), roughness (roughness_value) {}
