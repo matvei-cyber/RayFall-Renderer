@@ -8,6 +8,7 @@
 #include "funcs.hpp"
 #include "xml/parser.hpp"
 #include <iostream>
+
 const Color black = {0, 0, 0, 255};
 const Color white = {255, 255, 255, 255};
 
