@@ -8,6 +8,8 @@
 #include "funcs.hpp"
 #include "xml/parser.hpp"
 #include <iostream>
+const Color black = {0, 0, 0, 255};
+const Color white = {255, 255, 255, 255};
 
 void render_frame (const int max_samples, const camera3D& camera, const std::vector <Object*>& scene, const int max_bounces, std::mt19937 &gen, std::uniform_real_distribution <float>& dist, std::vector <vec3>& accum_buffer)
 {
@@ -44,8 +46,8 @@ int main ()
     int max_bounces = 4;
     int max_samples = 1;
 
-    std::vector <Color> pixels (static_cast <std::vector <Color>::size_type> (pixel_count), Color {0, 0, 0, 255});
-    Image img = GenImageColor (camera_size.x, camera_size.y, BLACK);
+    std::vector <Color> pixels (static_cast <std::vector <Color>::size_type> (pixel_count), black);
+    Image img = GenImageColor (camera_size.x, camera_size.y, black);
     init (camera);
     Texture2D texture = LoadTextureFromImage (img);
     UnloadImage (img);
@@ -75,8 +77,8 @@ int main ()
     while (!WindowShouldClose ())
     {
         BeginDrawing ();
-            ClearBackground (BLACK);
-            DrawTexture (texture, 0, 0, Color {255, 255, 255, 255});
+            ClearBackground (black);
+            DrawTexture (texture, 0, 0, white);
         EndDrawing ();
     }
 
