@@ -81,7 +81,7 @@ void init (const camera3D& camera)
     vec2 camera_size = camera.get_size ();
 
     SetConfigFlags (FLAG_VSYNC_HINT);
-    InitWindow (camera_size.x, camera_size.y, "Ray Casting 3D");
+    InitWindow (camera_size.x, camera_size.y, "RayFall Renderer");
 }
 
 void exit ()
