@@ -12,18 +12,7 @@
 void render_frame (const int max_samples, const camera3D& camera, const std::vector <Object*>& scene, const int max_bounces, std::mt19937 &gen, std::uniform_real_distribution <float>& dist, std::vector <vec3>& accum_buffer)
 {
     vec2 camera_size = camera.get_size ();
-
-    //for (int samples_done = 0; samples_done < max_samples; samples_done++)
-    //{
-    //    for (int y = 0; y < camera_size.y; y++)
-    //    {
-    //        for (int x = 0; x < camera_size.x; x++)
-    //        {
-    //            main_path_tracing (camera, x, y, scene, max_bounces, gen, dist, accum_buffer);
-    //        }
-    //    }
-    //}
-
+    
     for (int y = 0; y < camera_size.y; y++)
     {
         for (int x = 0; x < camera_size.x; x++)
